@@ -1,6 +1,3 @@
-const ABOUT_VIDEO =
-  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260331_151551_992053d1-3d3e-4b8c-abac-45f22158f411.mp4'
-
 const DESCRIPTION =
   'A digital object fixed beyond time and place. An exploration of distance, form, and silence in space'
 
@@ -9,7 +6,7 @@ export default function About() {
     <section className="relative min-h-screen w-full overflow-hidden">
       <video
         className="absolute inset-0 h-full w-full object-cover"
-        src={ABOUT_VIDEO}
+        src="/videos/about.mp4"
         autoPlay
         loop
         muted

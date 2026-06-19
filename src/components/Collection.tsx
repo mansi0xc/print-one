@@ -1,22 +1,10 @@
 const NFTS = [
-  {
-    video:
-      'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260331_053923_22c0a6a5-313c-474c-85ff-3b50d25e944a.mp4',
-    score: '8.7/10',
-  },
-  {
-    video:
-      'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260331_054411_511c1b7a-fb2f-42ef-bf6c-32c0b1a06e79.mp4',
-    score: '9/10',
-  },
-  {
-    video:
-      'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260331_055427_ac7035b5-9f3b-4289-86fc-941b2432317d.mp4',
-    score: '8.2/10',
-  },
+  { video: '/videos/nft1.mp4', poster: '/images/nft1.png', score: '8.7/10' },
+  { video: '/videos/nft2.mp4', poster: '/images/nft2.png', score: '9/10' },
+  { video: '/videos/nft3.mp4', poster: '/images/nft3.png', score: '8.2/10' },
 ]
 
-function NftCard({ video, score }: { video: string; score: string }) {
+function NftCard({ video, poster, score }: { video: string; poster: string; score: string }) {
   return (
     <div className="liquid-glass rounded-[32px] p-[18px] transition hover:bg-white/10">
       {/* Square video container */}
@@ -24,6 +12,7 @@ function NftCard({ video, score }: { video: string; score: string }) {
         <video
           className="absolute inset-0 h-full w-full object-cover"
           src={video}
+          poster={poster}
           autoPlay
           loop
           muted

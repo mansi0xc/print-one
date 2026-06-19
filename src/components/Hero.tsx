@@ -1,8 +1,5 @@
 import { Mail, Twitter, Github } from 'lucide-react'
 
-const HERO_VIDEO =
-  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260331_045634_e1c98c76-1265-4f5c-882a-4276f2080894.mp4'
-
 const NAV_LINKS = ['Homepage', 'Gallery', 'Buy NFT', 'FAQ', 'Contact']
 
 function SocialButtons({ className = '' }: { className?: string }) {
@@ -26,7 +23,7 @@ export default function Hero() {
     <section className="relative h-screen w-full overflow-hidden rounded-b-[32px]">
       <video
         className="absolute inset-0 h-full w-full object-cover"
-        src={HERO_VIDEO}
+        src="/videos/hero.mp4"
         autoPlay
         loop
         muted

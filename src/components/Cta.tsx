@@ -1,8 +1,5 @@
 import { Mail, Twitter, Github } from 'lucide-react'
 
-const CTA_VIDEO =
-  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260331_055729_72d66327-b59e-4ae9-bb70-de6ccb5ecdb0.mp4'
-
 export default function Cta() {
   const icons = [Mail, Twitter, Github]
 
@@ -11,7 +8,7 @@ export default function Cta() {
       {/* Native aspect-ratio video (not object-cover) */}
       <video
         className="block h-auto w-full"
-        src={CTA_VIDEO}
+        src="/videos/cta.mp4"
         autoPlay
         loop
         muted
