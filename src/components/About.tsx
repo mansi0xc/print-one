@@ -1,5 +1,5 @@
 const DESCRIPTION =
-  'A digital object fixed beyond time and place. An exploration of distance, form, and silence in space'
+  'Blockchain developer. Full-stack engineer. Cybersecurity enthusiast. I build secure, scalable systems — from the smart contracts to the systems that protect them.'
 
 export default function About() {
   return (
@@ -13,44 +13,23 @@ export default function About() {
         playsInline
       />
 
-      <div className="relative z-10 mx-auto flex min-h-screen max-w-[1831px] flex-col justify-between px-6 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
-        {/* Top row */}
+      <div className="relative z-10 mx-auto flex min-h-screen max-w-[1831px] flex-col justify-center px-6 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
-          <div className="relative">
+          {/* Heading with cursive accent placed clearly below, clear of the text */}
+          <div className="relative mb-14 lg:mb-0">
             <h2 className="font-grotesk text-[32px] uppercase leading-[1] text-cream sm:text-[44px] md:text-[52px] lg:text-[60px]">
               Hello!
               <br />
-              I'm orbis
+              I'm Mansi
             </h2>
-            <span className="pointer-events-none absolute -bottom-2 right-0 translate-x-1/4 -rotate-2 font-condiment text-[36px] normal-case text-neon mix-blend-exclusion sm:text-[48px] md:text-[58px] lg:text-[68px]">
-              Orbis
+            <span className="pointer-events-none absolute left-0 top-full mt-1 -rotate-2 font-condiment text-[36px] normal-case text-neon mix-blend-exclusion sm:text-[48px] md:text-[58px] lg:left-auto lg:right-0 lg:text-[68px]">
+              Tibrewal
             </span>
           </div>
 
           <p className="max-w-[266px] font-mono text-[14px] uppercase text-cream sm:text-[16px]">
             {DESCRIPTION}
           </p>
-        </div>
-
-        {/* Bottom row — decorative low-opacity paragraphs */}
-        <div className="mt-16 flex items-end justify-between">
-          <div className="flex flex-col gap-6">
-            <p className="max-w-[266px] font-mono text-[14px] uppercase text-[#010828] opacity-10 sm:text-[16px] lg:text-cream">
-              {DESCRIPTION}
-            </p>
-            <p className="max-w-[266px] font-mono text-[14px] uppercase text-[#010828] opacity-10 sm:text-[16px] lg:text-cream">
-              {DESCRIPTION}
-            </p>
-          </div>
-
-          <div className="hidden flex-col gap-6 lg:flex">
-            <p className="max-w-[266px] font-mono text-[16px] uppercase text-cream opacity-10">
-              {DESCRIPTION}
-            </p>
-            <p className="max-w-[266px] font-mono text-[16px] uppercase text-cream opacity-10">
-              {DESCRIPTION}
-            </p>
-          </div>
         </div>
       </div>
     </section>

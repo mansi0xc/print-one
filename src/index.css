@@ -8,6 +8,37 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+/* Compact GlassIcons layouts (override the component's default gallery grid) */
+.icon-btns.social-glass-col,
+.icon-btns.social-glass-row {
+  display: flex;
+  gap: 0.7em;
+  margin: 0;
+  padding: 0;
+  grid-template-columns: none;
+}
+.icon-btns.social-glass-col {
+  flex-direction: column;
+}
+.icon-btns.social-glass-row {
+  flex-direction: row;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+
 html,
 body {
   background: #010828;

@@ -1,26 +1,42 @@
-import { Mail, Twitter, Github } from 'lucide-react'
+import { Mail, Linkedin, Github } from 'lucide-react'
+import GlassSurface from './GlassSurface'
+import GlassIcons from './GlassIcons'
+import HeroCursorGlass from './HeroCursorGlass'
 
-const NAV_LINKS = ['Homepage', 'Gallery', 'Buy NFT', 'FAQ', 'Contact']
+const NAV_LINKS = [
+  { label: 'Home', href: '#home' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Achievements', href: '#achievements' },
+  { label: 'Contact', href: '#contact' },
+]
 
-function SocialButtons({ className = '' }: { className?: string }) {
-  return (
-    <div className={className}>
-      {[Mail, Twitter, Github].map((Icon, i) => (
-        <button
-          key={i}
-          className="liquid-glass flex h-14 w-14 items-center justify-center rounded-[1rem] text-cream transition hover:bg-white/10"
-          aria-label={Icon.displayName ?? 'social'}
-        >
-          <Icon size={20} />
-        </button>
-      ))}
-    </div>
-  )
-}
+const NEON_GRAD = 'linear-gradient(hsl(96, 100%, 45%), hsl(112, 100%, 30%))'
+
+const SOCIAL_ITEMS = [
+  { icon: <Mail size={20} />, label: 'Email', href: 'mailto:mansi.tibrewal76@gmail.com', color: NEON_GRAD },
+  {
+    icon: <Github size={20} />,
+    label: 'GitHub',
+    href: 'https://github.com/mansi0xc',
+    target: '_blank',
+    rel: 'noreferrer',
+    color: NEON_GRAD,
+  },
+  {
+    icon: <Linkedin size={20} />,
+    label: 'LinkedIn',
+    href: 'https://linkedin.com/in/mansi0xc',
+    target: '_blank',
+    rel: 'noreferrer',
+    color: NEON_GRAD,
+  },
+]
 
 export default function Hero() {
   return (
-    <section className="relative h-screen w-full overflow-hidden rounded-b-[32px]">
+    <section id="home" className="relative h-screen w-full overflow-hidden rounded-b-[32px]">
       <video
         className="absolute inset-0 h-full w-full object-cover"
         src="/videos/hero.mp4"
@@ -30,49 +46,62 @@ export default function Hero() {
         playsInline
       />
 
+      {/* Cursor-following fluid-glass lens (distorts the video, below content) */}
+      <HeroCursorGlass />
+
       <div className="relative z-10 mx-auto flex h-full max-w-[1831px] flex-col px-6 sm:px-10 lg:px-16">
         {/* Header */}
         <header className="flex items-center justify-between pt-8">
-          <span className="font-grotesk text-[16px] uppercase text-cream">Orbis.Nft</span>
+          <span className="font-grotesk text-[16px] uppercase text-cream">Mansi.Dev</span>
 
-          <nav className="liquid-glass hidden rounded-[28px] px-[52px] py-[24px] lg:block">
-            <ul className="flex items-center gap-10">
+          <GlassSurface
+            // width/height accept "auto" at runtime; the JS defaults infer number.
+            {...({ width: 'auto', height: 'auto' } as Record<string, unknown>)}
+            borderRadius={28}
+            backgroundOpacity={0.08}
+            brightness={60}
+            className="hidden lg:flex"
+          >
+            <ul className="flex items-center gap-8 px-[52px] py-[24px]">
               {NAV_LINKS.map((link) => (
-                <li key={link}>
+                <li key={link.label}>
                   <a
-                    href="#"
+                    href={link.href}
                     className="font-grotesk text-[13px] uppercase text-cream transition hover:text-neon"
                   >
-                    {link}
+                    {link.label}
                   </a>
                 </li>
               ))}
             </ul>
-          </nav>
+          </GlassSurface>
 
           {/* spacer to balance the logo so the nav stays centered */}
           <span className="hidden font-grotesk text-[16px] uppercase opacity-0 lg:inline">
-            Orbis.Nft
+            Mansi.Dev
           </span>
         </header>
 
         {/* Desktop social icons — top-right */}
-        <SocialButtons className="absolute right-6 top-32 hidden flex-col gap-3 sm:right-10 lg:right-16 lg:flex" />
+        <div
+          className="absolute right-6 top-32 hidden sm:right-10 lg:right-16 lg:block"
+          style={{ fontSize: '12.4px' }}
+        >
+          <GlassIcons items={SOCIAL_ITEMS} className="social-glass-col" />
+        </div>
 
-        {/* Hero content */}
-        <div className="relative flex flex-1 flex-col justify-center">
-          <div className="relative max-w-full lg:ml-32 lg:max-w-[780px]">
+        {/* Hero content — anchored toward the top-left */}
+        <div className="relative flex flex-1 flex-col justify-start pt-16 lg:pt-24">
+          <div className="relative max-w-full lg:max-w-[780px]">
             <h1 className="font-grotesk text-[40px] uppercase leading-[1.05] text-cream sm:text-[60px] sm:leading-[1] md:text-[75px] lg:text-[90px]">
-              Beyond earth and ( its ) familiar boundaries
+              Building beyond the familiar boundaries of web3
             </h1>
-
-            <span className="pointer-events-none absolute -right-2 top-1/3 -rotate-1 font-condiment text-[24px] normal-case text-neon opacity-90 mix-blend-exclusion sm:text-[32px] md:text-[40px] lg:text-[48px]">
-              Nft collection
-            </span>
           </div>
 
           {/* Mobile social icons — centered below heading */}
-          <SocialButtons className="mt-12 flex justify-center gap-3 lg:hidden" />
+          <div className="mt-12 flex justify-center lg:hidden" style={{ fontSize: '12.4px' }}>
+            <GlassIcons items={SOCIAL_ITEMS} className="social-glass-row" />
+          </div>
         </div>
       </div>
     </section>
