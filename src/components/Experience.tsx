@@ -10,7 +10,7 @@ const BULLETS = [
 
 export default function Experience() {
   return (
-    <section id="experience" className="w-full scroll-mt-8 bg-background py-20 lg:py-28">
+    <section id="experience" className="w-full scroll-mt-28 bg-background py-20 lg:py-28">
       <div className="mx-auto max-w-[1831px] px-6 sm:px-10 lg:px-16">
         <Reveal>
           <h2 className="font-grotesk text-[32px] uppercase leading-[1.05] text-cream sm:text-[44px] md:text-[52px] lg:text-[60px]">
@@ -25,16 +25,19 @@ export default function Experience() {
         <Reveal delay={120}>
           <div className="relative mt-14">
             {/* Decorative themed MagicRings backdrop (WebGL) behind the card */}
-            <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-40">
-              <div className="h-[150%] w-full max-w-[1000px] -translate-y-[12%]">
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-visible opacity-40">
+              {/* Square canvas; ring radii kept under ~0.45 (normalized) so the
+                  full circles render and fade before the canvas edges — no square clip. */}
+              <div className="aspect-square h-[150%] max-w-none">
                 <MagicRings
                   color="#6FFF00"
                   colorTwo="#EFF4FF"
-                  ringCount={6}
+                  ringCount={5}
                   speed={0.5}
                   opacity={0.8}
-                  baseRadius={0.3}
-                  radiusStep={0.12}
+                  baseRadius={0.1}
+                  radiusStep={0.06}
+                  scaleRate={0.08}
                   lineThickness={1.5}
                   noiseAmount={0}
                 />
@@ -52,7 +55,7 @@ export default function Experience() {
                   </p>
                 </div>
                 <span className="font-mono text-[12px] uppercase text-cream/70 sm:text-[14px]">
-                  October 2025 – June 2025
+                  October 2025 – June 2026
                 </span>
               </div>
 

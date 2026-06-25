@@ -14,7 +14,7 @@ const ACHIEVEMENTS = [
 
 export default function Achievements() {
   return (
-    <section id="achievements" className="w-full scroll-mt-8 bg-background py-20 lg:py-28">
+    <section id="achievements" className="w-full scroll-mt-28 bg-background py-12 lg:py-16">
       <div className="mx-auto max-w-[1831px] px-6 sm:px-10 lg:px-16">
         <Reveal>
           <h2 className="font-grotesk text-[32px] uppercase leading-[1.05] text-cream sm:text-[44px] md:text-[52px] lg:text-[60px]">
@@ -26,9 +26,11 @@ export default function Achievements() {
           </h2>
         </Reveal>
 
-        {/* Scroll-driven stacking cards (self-contained internal scroller) */}
-        <div className="mt-10 h-[560px] lg:h-[640px]">
+        {/* Scroll-driven stacking cards, bound to the page's own scroll */}
+        <div className="mt-8">
           <ScrollStack
+            className="ss-window"
+            useWindowScroll
             itemDistance={80}
             itemStackDistance={26}
             baseScale={0.86}

@@ -103,7 +103,7 @@ function ProjectCard({ name, slug, link, tagline, stack, video }: Project) {
 
 export default function Collection() {
   return (
-    <section id="projects" className="w-full scroll-mt-8 bg-background py-20 lg:py-28">
+    <section id="projects" className="w-full scroll-mt-28 bg-background py-20 lg:py-28">
       <div className="mx-auto max-w-[1831px] px-6 sm:px-10 lg:px-16">
         {/* Header row */}
         <div className="flex flex-col gap-10 sm:flex-row sm:items-end sm:justify-between">

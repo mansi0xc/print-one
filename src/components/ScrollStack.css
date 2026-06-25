@@ -43,3 +43,15 @@
   width: 100%;
   height: 1px;
 }
+
+/* Window-scroll mode: not a nested scroll area, tighter vertical padding */
+.scroll-stack-scroller.ss-window {
+  height: auto;
+  overflow: visible;
+  transform: none;
+  will-change: auto;
+}
+.scroll-stack-scroller.ss-window .scroll-stack-inner {
+  padding: 0.5rem 0 12rem;
+  min-height: 0;
+}

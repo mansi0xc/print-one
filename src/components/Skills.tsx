@@ -83,7 +83,7 @@ function IconTile({ label }: { label: string }) {
 
 export default function Skills() {
   return (
-    <section id="skills" className="w-full scroll-mt-8 bg-background py-20 lg:py-28">
+    <section id="skills" className="w-full scroll-mt-28 bg-background py-20 lg:py-28">
       <div className="mx-auto max-w-[1831px] px-6 sm:px-10 lg:px-16">
         <Reveal>
           <h2 className="font-grotesk text-[32px] uppercase leading-[1.05] text-cream sm:text-[44px] md:text-[52px] lg:text-[60px]">

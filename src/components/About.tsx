@@ -1,3 +1,7 @@
+import SplitText from './SplitText'
+import TextType from './TextType'
+import InView from './InView'
+
 const DESCRIPTION =
   'Blockchain developer. Full-stack engineer. Cybersecurity enthusiast. I build secure, scalable systems — from the smart contracts to the systems that protect them.'
 
@@ -13,23 +17,45 @@ export default function About() {
         playsInline
       />
 
-      <div className="relative z-10 mx-auto flex min-h-screen max-w-[1831px] flex-col justify-center px-6 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
+      {/* Content aligned toward the top of the section, clear of the mid-screen video */}
+      <div className="relative z-10 mx-auto flex min-h-screen max-w-[1831px] flex-col justify-start px-6 py-24 sm:px-10 sm:py-28 lg:px-16 lg:py-32">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
-          {/* Heading with cursive accent placed clearly below, clear of the text */}
-          <div className="relative mb-14 lg:mb-0">
-            <h2 className="font-grotesk text-[32px] uppercase leading-[1] text-cream sm:text-[44px] md:text-[52px] lg:text-[60px]">
-              Hello!
-              <br />
-              I'm Mansi
+          {/* Heading — animations gated to scroll-into-view */}
+          <InView>
+            <h2>
+              <span className="block">
+                <SplitText
+                  text="Hello, I am"
+                  tag="span"
+                  splitType="words"
+                  textAlign="left"
+                  className="block font-condiment text-[40px] normal-case leading-[1.1] text-neon sm:text-[52px] md:text-[60px] lg:text-[72px]"
+                />
+              </span>
+              <span className="block">
+                <SplitText
+                  text="Mansi Tibrewal"
+                  tag="span"
+                  textAlign="left"
+                  delay={40}
+                  className="block font-grotesk text-[32px] uppercase leading-[1] text-cream sm:text-[44px] md:text-[52px] lg:text-[60px]"
+                />
+              </span>
             </h2>
-            <span className="pointer-events-none absolute left-0 top-full mt-1 -rotate-2 font-condiment text-[36px] normal-case text-neon mix-blend-exclusion sm:text-[48px] md:text-[58px] lg:left-auto lg:right-0 lg:text-[68px]">
-              Tibrewal
-            </span>
-          </div>
+          </InView>
 
-          <p className="max-w-[266px] font-mono text-[14px] uppercase text-cream sm:text-[16px]">
-            {DESCRIPTION}
-          </p>
+          {/* Typed-on-scroll intro paragraph */}
+          <InView className="max-w-[266px]">
+            <TextType
+              as="p"
+              text={DESCRIPTION}
+              loop={false}
+              showCursor
+              typingSpeed={28}
+              textColors={['#EFF4FF']}
+              className="font-mono text-[14px] uppercase text-cream sm:text-[16px]"
+            />
+          </InView>
         </div>
       </div>
     </section>
